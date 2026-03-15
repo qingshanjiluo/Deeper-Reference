@@ -1,0 +1,138 @@
+/* DeepSeek 引用助手 - 样式文件 */
+
+.deepseek-quote-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  padding: 0 8px;
+  margin-left: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary, #6b7280);
+  background: var(--dsr-bg-2, #f3f4f6);
+  border: 1px solid var(--dsr-border-2, #e5e7eb);
+  border-radius: 4px;
+  cursor: pointer;
+  user-select: none;
+  transition: all 0.15s ease;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+  vertical-align: middle;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.deepseek-quote-button:hover {
+  color: var(--dsw-alias-brand-text, #4d6bfe);
+  background: var(--dsr-bg-3, #e8eaf6);
+  border-color: var(--dsw-alias-brand-border, #4d6bfe);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.deepseek-quote-button:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.deepseek-quote-button:focus {
+  outline: 2px solid rgba(77, 107, 254, 0.3);
+  outline-offset: 1px;
+}
+
+.deepseek-quote-button-container {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 8px;
+  opacity: 0.9;
+  transition: opacity 0.2s ease;
+}
+
+.deepseek-quote-button-container:hover {
+  opacity: 1;
+}
+
+/* 通知样式 */
+.deepseek-quote-notification {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 16px;
+  background: var(--dsw-alias-brand-bg, #4d6bfe);
+  color: white;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  z-index: 999999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  animation: deepseek-quote-fade-in 0.3s ease;
+  pointer-events: none;
+}
+
+.deepseek-quote-notification.error {
+  background: #ef4444;
+}
+
+.deepseek-quote-notification.warning {
+  background: #f59e0b;
+}
+
+@keyframes deepseek-quote-fade-in {
+  from { 
+    opacity: 0; 
+    transform: translateX(-50%) translateY(-10px); 
+  }
+  to { 
+    opacity: 1; 
+    transform: translateX(-50%) translateY(0); 
+  }
+}
+
+@keyframes deepseek-quote-fade-out {
+  from { 
+    opacity: 1; 
+    transform: translateX(-50%) translateY(0); 
+  }
+  to { 
+    opacity: 0; 
+    transform: translateX(-50%) translateY(-10px); 
+  }
+}
+
+/* 暗色主题适配 */
+@media (prefers-color-scheme: dark) {
+  .deepseek-quote-button {
+    color: var(--dsw-alias-label-secondary, #9ca3af);
+    background: var(--dsr-bg-2, #374151);
+    border-color: var(--dsr-border-2, #4b5563);
+  }
+  
+  .deepseek-quote-button:hover {
+    color: var(--dsw-alias-brand-text, #60a5fa);
+    background: var(--dsr-bg-3, #1f2937);
+    border-color: var(--dsw-alias-brand-border, #3b82f6);
+  }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+  .deepseek-quote-button {
+    height: 22px;
+    padding: 0 6px;
+    font-size: 10px;
+    margin-left: 6px;
+  }
+  
+  .deepseek-quote-button-container {
+    margin-left: 6px;
+  }
+}
+
+/* 打印时隐藏 */
+@media print {
+  .deepseek-quote-button,
+  .deepseek-quote-button-container,
+  .deepseek-quote-notification {
+    display: none !important;
+  }
+}

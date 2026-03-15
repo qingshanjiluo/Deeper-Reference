@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DeepSeek 引用助手</title>
+  <style>
+    body {
+      width: 300px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+      color: #333;
+      background: #f9fafb;
+      margin: 0;
+    }
+    
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    
+    .icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, #4d6bfe 0%, #6b7bfe 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    
+    .title {
+      font-size: 18px;
+      font-weight: 600;
+      color: #1f2937;
+      margin: 0;
+    }
+    
+    .description {
+      font-size: 13px;
+      color: #6b7280;
+      line-height: 1.5;
+      margin: 0;
+    }
+    
+    .section {
+      background: white;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+    
+    .section-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin: 0 0 12px 0;
+    }
+    
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+    
+    .feature-item::before {
+      content: "✓";
+      color: #10b981;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+    
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: #dbeafe;
+      border-radius: 6px;
+      font-size: 13px;
+      color: #1e40af;
+    }
+    
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #3b82f6;
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    
+    .footer {
+      text-align: center;
+      font-size: 12px;
+      color: #9ca3af;
+      margin-top: 8px;
+    }
+    
+    .button {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #4d6bfe;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.2s;
+      text-align: center;
+    }
+    
+    .button:hover {
+      background: #3d5bef;
+    }
+    
+    .button-secondary {
+      background: #e5e7eb;
+      color: #374151;
+    }
+    
+    .button-secondary:hover {
+      background: #d1d5db;
+    }
+    
+    .buttons {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="icon">Q</div>
+      <h1 class="title">DeepSeek 引用助手</h1>
+    </div>
+    
+    <p class="description">
+      为DeepSeek的每个会话添加引用按钮，点击可将内容附加到输入框。
+    </p>
+    
+    <div class="section">
+      <h2 class="section-title">功能特性</h2>
+      <ul class="feature-list">
+        <li class="feature-item">在每个消息旁添加"引用"按钮</li>
+        <li class="feature-item">点击按钮将内容添加到输入框</li>
+        <li class="feature-item">自动检测新消息并添加按钮</li>
+        <li class="feature-item">完美融入DeepSeek界面设计</li>
+        <li class="feature-item">支持亮色/暗色主题</li>
+        <li class="feature-item">操作成功提示通知</li>
+      </ul>
+    </div>
+    
+    <div class="section">
+      <h2 class="section-title">状态</h2>
+      <div class="status">
+        <div class="status-dot"></div>
+        <span>插件已启用，正在DeepSeek页面运行</span>
+      </div>
+      
+      <div class="buttons">
+        <button class="button" id="test-button">测试功能</button>
+        <button class="button button-secondary" id="options-button">设置</button>
+      </div>
+    </div>
+    
+    <div class="footer">
+      <p>版本 1.0.0 | 设计用于 chat.deepseek.com</p>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
